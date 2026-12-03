@@ -200,6 +200,13 @@
     .model { grid-template-columns: 1fr; }
     .stage { position: static; order: -1; }
   }
+  /* On wide screens the settings and the board scroll each on their own, inside one screen under the tabs. */
+  @media (min-width: 1001px) {
+    .model { height: calc(100vh - var(--tabs-h, 66px)); align-items: stretch; padding-bottom: 0; }
+    .panel, .stage { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 24px; }
+    .stage { position: static; }
+    body:has(#v-simulator:not([hidden])) footer { display: none; }
+  }
   @media (max-width: 640px) {
     body { font-size: 17px; }
     /* The board needs about 760px to stay legible, so on phones it scrolls sideways inside its frame. */
@@ -558,6 +565,11 @@
   // Shortcuts to get elements.
   const $ = id => document.getElementById(id), $$ = sel => [...document.querySelectorAll(sel)];
   const board = $("board"), bctx = board.getContext && board.getContext("2d");
+
+  // The Simulator fills the screen under the tabs, so the CSS needs their height.
+  const tabsH = () => document.documentElement.style.setProperty("--tabs-h", `${document.querySelector(".tabs").offsetHeight}px`);
+  tabsH();
+  addEventListener("resize", tabsH);
   const ui = { play: $("play"), step: $("step"), reset: $("reset"), speed: $("speed"), speedOut: $("speedOut"), week: $("weekLine"),
                tbody: $("tbody"), status: $("status"), select: $("commSelect"), notes: $("notesToggle"), settings: $("settingsBody") };
 
