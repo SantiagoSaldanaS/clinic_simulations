@@ -412,7 +412,7 @@
     <p>The model is made of three parts. Referrals arrive as a Poisson process, patients wait in a queue (where they can give up before being admitted), and treatment is an absorbing Markov chain estimated from <span data-v="n_ca|int"></span> California outpatient episodes in SAMHSA's TEDS-D 2024.</p>
     <nav class="toc" aria-label="Sections">
       <a href="#sec-board">Reading the board</a><a href="#sec-arrivals">Arrivals</a><a href="#sec-queue">Waiting lines</a><a href="#sec-chain">Treatment chain</a><a href="#sec-fit">Estimating the chain</a>
-      <a href="#sec-wait">Waiting and dropout</a><a href="#sec-staff">Staff</a><a href="#sec-metro">Areas</a><a href="#sec-checks">Checks</a><a href="#sec-means">Summary</a>
+      <a href="#sec-wait">Waiting and dropout</a><a href="#sec-staff">Staff</a><a href="#sec-metro">Areas</a><a href="#sec-checks">Checks</a><a href="#results">Results</a>
     </nav>
 
     <h2 id="sec-board">Reading the board</h2>
@@ -495,13 +495,8 @@
     <figure><img src="figures/fig3_staffing_by_community.png" width="1890" height="1152" alt="Dot plots of completion and giving up for Spanish-preferring and non-Latino referrals across six community profiles with one or two bilingual clinicians." loading="lazy"><figcaption>Completion and giving up by community and number of bilingual clinicians (200 runs each, 95% intervals).</figcaption></figure>
     <figure><img src="figures/fig4_waitlist_trace.png" width="1800" height="864" alt="One simulated run: the bilingual waiting line grows while the bilingual post is vacant." loading="lazy"><figcaption>One run, chosen because its bilingual post falls vacant. The orange line grows until the new hire starts.</figcaption></figure>
 
-    <h2 id="sec-means">9. Summary</h2>
-    <ul>
-      <li>Once in treatment, Latino and non-Latino patients in California do about the same, with an adjusted odds ratio of <span data-v="adjusted.completed.or|2"></span> for completing (95% CI <span data-v="adjusted.completed.ci.0|2"></span> to <span data-v="adjusted.completed.ci.1|2"></span>) and <span data-v="adjusted.dropout.or|2"></span> for dropping out.</li>
-      <li>Latino patients wait to start more often, as <span data-v="hisp_wait|pct"></span> of Hispanic episodes started after a day or more, compared to <span data-v="nonhisp_wait|pct"></span> of non-Hispanic episodes.</li>
-      <li>One bilingual clinician covers demand in most areas. However, when that clinician leaves the bilingual line has no server, and in areas with many Latino residents the share of Spanish-preferring referrals who give up doubles.</li>
-      <li>Staff stability matters more than the population mix, since the time to fill a post, the extra delay for bilingual hires and turnover have the strongest partial correlations with giving up.</li>
-    </ul>
+    <h2 id="sec-means">9. Results</h2>
+    <p>The findings, with their numbers, are on the <a href="#results">Results</a> page.</p>
     <h2>Limits</h2>
     <ul>
       <li>TEDS-D records ethnicity, not language. Spanish-preferring patients use the Hispanic chain, so the model cannot show any effect of language-concordant care (a clinician who speaks the patient's language) during treatment.</li>
