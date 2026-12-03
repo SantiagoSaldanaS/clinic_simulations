@@ -42,6 +42,7 @@
   button.event:hover { background: #fdf0e6; }
   button:active { transform: translateY(1px); }
   button:disabled { cursor: not-allowed; opacity: .4; }
+  button.event:disabled { opacity: .55; }
   button, select, summary, input, label[for], .tabs a { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .speed, .checkrow { display: flex; align-items: center; gap: 8px; font-size: .95rem; font-weight: 600; color: var(--ink-2); min-height: 44px; }
@@ -56,7 +57,8 @@
   .status[hidden] { display: none; }
   .weekrow { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; margin-top: 2px; }
   .boxlink { font-size: .9rem; font-weight: 700; color: var(--ink-2); }
-  .weekline { text-align: center; font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 700; margin: 2px 0 0; font-size: .95rem; }
+  .weekline { text-align: center; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 700; margin: 2px 0 0; font-size: 1.2rem; }
+  .weekline .vac { color: var(--sp-dark); font-weight: 800; }
 
   /* Overview. On wide screens the text scrolls on the left while the board stays on the right, and on narrow
      screens the board sits on top and the cards scroll under it. */
@@ -93,6 +95,7 @@
 
   .chart { background: var(--soft); border-radius: 16px; padding: 10px 12px 6px; }
   .chart p { font-size: .8rem; color: var(--ink-2); margin: 0 0 4px; line-height: 1.35; }
+  .thisrun { font-family: Nunito, system-ui, sans-serif; font-size: .72rem; font-weight: 800; color: var(--ink-2); border: 1.5px solid var(--rule); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
   .chart canvas { display: block; width: 100%; height: 170px; touch-action: pan-y; }
   .chartrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
 
@@ -231,8 +234,8 @@
 </div>
 <div class="chart" id="ch0"><h3>People waiting</h3><p>Number of people in each waiting line, week by week.</p><canvas id="c0" aria-label="Line chart of people waiting in each line by week"></canvas></div>
 <div id="hiddenCharts" hidden></div>
-<div class="chart" id="ch1"><h3>Finished treatment</h3><p>Share of each group's finished referrals that completed treatment.</p><canvas id="c1" aria-label="Line chart of the share of finished referrals who completed, by group"></canvas></div>
-<div class="chart" id="ch2"><h3>Gave up waiting</h3><p>Share of each group's finished referrals that gave up while in a line.</p><canvas id="c2" aria-label="Line chart of the share of finished referrals who gave up waiting, by group"></canvas></div>
+<div class="chart" id="ch1"><h3>Finished treatment <span class="thisrun">this run only</span></h3><p>Share of each group's finished referrals that completed treatment. <span class="js-n"></span></p><canvas id="c1" aria-label="Line chart of the share of finished referrals who completed, by group"></canvas></div>
+<div class="chart" id="ch2"><h3>Gave up waiting <span class="thisrun">this run only</span></h3><p>Share of each group's finished referrals that gave up while in a line. <span class="js-n"></span></p><canvas id="c2" aria-label="Line chart of the share of finished referrals who gave up waiting, by group"></canvas></div>
 
 <main>
 <section class="view" id="v-overview" aria-label="Overview">
@@ -279,7 +282,7 @@
           <p>Once in treatment, Latino and non-Latino patients in California finish at similar rates (adjusted odds ratio of 0.96), and close to 48% of both groups drop out.</p>
           <p>The difference is in getting into treatment, as 26% of Latino patients waited at least a day to start compared to 19% of non-Latino patients. In a clinic with only one bilingual clinician (such as El Centro), a single resignation can double the share of Spanish-preferring referrals who give up.</p>
           <div class="slot-chart" id="storyChartB"></div>
-          <div class="eventrow" style="margin:16px 0 12px"><a class="chip linkchip" href="#simulator">Open the simulator</a><a class="chip linkchip" href="#methods">Read the methods</a></div>
+          <div class="eventrow" style="margin:16px 0 12px"><a class="chip linkchip" href="#results">See all results</a><a class="chip linkchip" href="#simulator">Open the simulator</a><a class="chip linkchip" href="#methods">Read the methods</a></div>
         </article>
       </div>
     </div>
@@ -402,7 +405,7 @@
     <p>The model is made of three parts. Referrals arrive as a Poisson process, patients wait in a queue (where they can give up before being admitted), and treatment is an absorbing Markov chain estimated from <span data-v="n_ca|int"></span> California outpatient episodes in SAMHSA's TEDS-D 2024.</p>
     <nav class="toc" aria-label="Sections">
       <a href="#sec-board">Reading the board</a><a href="#sec-arrivals">Arrivals</a><a href="#sec-queue">Waiting lines</a><a href="#sec-chain">Treatment chain</a><a href="#sec-fit">Estimating the chain</a>
-      <a href="#sec-wait">Waiting and dropout</a><a href="#sec-staff">Staff</a><a href="#sec-metro">Areas</a><a href="#sec-checks">Checks</a><a href="#sec-means">Results</a>
+      <a href="#sec-wait">Waiting and dropout</a><a href="#sec-staff">Staff</a><a href="#sec-metro">Areas</a><a href="#sec-checks">Checks</a><a href="#sec-means">Summary</a>
     </nav>
 
     <h2 id="sec-board">Reading the board</h2>
@@ -485,7 +488,7 @@
     <figure><img src="figures/fig3_staffing_by_community.png" width="1890" height="1152" alt="Dot plots of completion and giving up for Spanish-preferring and non-Latino referrals across six community profiles with one or two bilingual clinicians." loading="lazy"><figcaption>Completion and giving up by community and number of bilingual clinicians (200 runs each, 95% intervals).</figcaption></figure>
     <figure><img src="figures/fig4_waitlist_trace.png" width="1800" height="864" alt="One simulated run: the bilingual waiting line grows while the bilingual post is vacant." loading="lazy"><figcaption>One run, chosen because its bilingual post falls vacant. The orange line grows until the new hire starts.</figcaption></figure>
 
-    <h2 id="sec-means">9. Results</h2>
+    <h2 id="sec-means">9. Summary</h2>
     <ul>
       <li>Once in treatment, Latino and non-Latino patients in California do about the same, with an adjusted odds ratio of <span data-v="adjusted.completed.or|2"></span> for completing (95% CI <span data-v="adjusted.completed.ci.0|2"></span> to <span data-v="adjusted.completed.ci.1|2"></span>) and <span data-v="adjusted.dropout.or|2"></span> for dropping out.</li>
       <li>Latino patients wait to start more often, as <span data-v="hisp_wait|pct"></span> of Hispanic episodes started after a day or more, compared to <span data-v="nonhisp_wait|pct"></span> of non-Hispanic episodes.</li>
@@ -789,7 +792,9 @@
     const p = P, K = p.caseload_per_clinician;
 
     // Weekly chance that a clinician quits and mean weeks to fill a post (English-only, bilingual).
-    const quit = 1 - Math.exp(-p.turnover_annual / 52), fill = [p.vacancy_weeks_general, p.vacancy_weeks_general * p.bilingual_vacancy_factor];
+    // On the Overview the bilingual clinician only quits with the button, so the scripted moment of card four is always
+    // there (the rng is still drawn, so the run stays the same otherwise).
+    const quit = view === "overview" ? 0 : 1 - Math.exp(-p.turnover_annual / 52), fill = [p.vacancy_weeks_general, p.vacancy_weeks_general * p.bilingual_vacancy_factor];
 
     // We update the staff. Vacant posts count down (and get a new doctor at 0), filled ones can quit.
     for (const post of S.posts) {
@@ -921,8 +926,8 @@
       const done = c.out.reduce((a, b) => a + b, 0);
 
       // Shares wait for five finished referrals, so the first exits do not swing the line from 0 to 100.
-      S.series.comp[t].push(done >= 5 ? 100 * c.out[0] / done : null);
-      S.series.gave[t].push(done >= 5 ? 100 * c.out[3] / done : null);
+      S.series.comp[t].push(done >= 10 ? 100 * c.out[0] / done : null);
+      S.series.gave[t].push(done >= 10 ? 100 * c.out[3] / done : null);
     });
   }
 
@@ -1675,12 +1680,16 @@
       const done = c.out.reduce((a, b) => a + b, 0), p = v => c.ref ? `${(100 * v / c.ref).toFixed(0)}%` : "n/a";
       return `<tr><th scope="row">${TYPES[t]}</th><td>${c.ref}</td><td>${c.ref - done}</td><td>${p(c.out[0])}</td><td>${p(c.out[1])}</td><td>${p(c.out[2])}</td><td>${p(c.out[3])}</td><td>${c.admitted ? (c.waitSum / c.admitted).toFixed(1) : "n/a"}</td></tr>`;
     }).join("");
+    // How many referrals of each group have finished, since one run with few of them swings a lot.
+    const fin = S.counts.map(c => c.out.reduce((a, b) => a + b, 0));
+    $$(".js-n").forEach(el => { el.textContent = `Finished so far: ${fin.map((n, t) => `${SHORT[t]} ${n}`).join(", ")}. Lines start at 10.`; });
     const vac = S.posts.filter(p => p.vacant > 0).length;
-    ui.week.textContent = `Week ${S.week} · ${DATA.communities[comm].name} · ${vac ? `${vac} post${vac > 1 ? "s" : ""} vacant` : "all posts filled"}`;
+    ui.week.innerHTML = `Week ${S.week} · ${esc(DATA.communities[comm].name)} · ${vac ? `<span class="vac">${vac} post${vac > 1 ? "s" : ""} vacant</span>` : "all posts filled"}`;
 
     // Quitting needs a filled bilingual post, and hiring needs fewer than 6 posts or a vacant bilingual post to fill.
     $$(".js-quit").forEach(b => {
       b.disabled = !S.posts.some(p => p.bilingual && p.vacant === 0);
+      b.title = b.disabled ? "The bilingual post is already vacant" : "";
     });
     $$(".js-hire").forEach(b => {
       b.disabled = S.posts.length >= 6 && !S.posts.some(p => p.bilingual && p.vacant > 0);
@@ -2175,7 +2184,7 @@
 
   // On wide screens one scroll gesture (or arrow / page key) moves to the next card, centered on screen.
   const stops = () => [document.querySelector("#v-overview header"), ...$$(".step"), document.querySelector("footer")];
-  let stepLock = 0;
+  let stepLock = 0, lastWheel = 0;
 
   // Function to find the card closest to the middle of the screen.
   function nearestStop() {
@@ -2199,7 +2208,7 @@
     window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
 
     // We ignore new scroll gestures until the smooth scroll ends.
-    stepLock = performance.now() + 850;
+    stepLock = performance.now() + 1200;
   }
 
   // Paging only happens in the Overview on wide screens.
@@ -2216,7 +2225,11 @@
       if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atTop)) return;
     }
     e.preventDefault();
-    if (performance.now() > stepLock) goStop(Math.sign(e.deltaY));
+
+    // A trackpad keeps sending wheel events after the swipe (momentum), so a new card needs a short pause first.
+    const now = performance.now(), fresh = now - lastWheel > 150;
+    lastWheel = now;
+    if (now > stepLock && fresh) goStop(Math.sign(e.deltaY));
   }, { passive: false });
 
   // Arrow and page keys (except while typing in a field).
@@ -2268,8 +2281,16 @@
   ui.speed.addEventListener("input", () => {
     ui.speedOut.textContent = `${ui.speed.value} week${+ui.speed.value === 1 ? "" : "s"}/s`;
   });
-  ui.select.addEventListener("change", () => pickCommunity(+ui.select.value));
-  $("storySelect").addEventListener("change", e => pickCommunity(+e.target.value));
+  // After picking an area the select lets go of the focus, so a clicker's arrows go back to paging.
+  ui.select.addEventListener("change", () => { pickCommunity(+ui.select.value); ui.select.blur(); });
+  $("storySelect").addEventListener("change", e => { pickCommunity(+e.target.value); e.target.blur(); });
+
+  // A mouse click lets go of the button too, so the space bar plays and pauses instead of pressing it again (keyboard
+  // users keep the focus, since their clicks have detail 0).
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("button");
+    if (b && e.detail > 0) b.blur();
+  });
 
   // The space bar plays and pauses (only when no control has the focus).
   document.addEventListener("keydown", e => {
