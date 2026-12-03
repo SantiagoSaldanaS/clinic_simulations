@@ -148,6 +148,51 @@
   .theory ul li { margin-bottom: 6px; }
   footer { padding: 30px 22px 50px; text-align: center; }
 
+  /* Results, one screen with the main numbers for the presentation. */
+  .rwrap { max-width: 1240px; margin: 0 auto; padding: 8px 22px 60px; }
+  .rhead { max-width: 860px; margin: 0 0 22px; }
+  .rhead h1 { margin-top: 6px; }
+  .lead { font-size: 1.15rem; color: var(--ink-2); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .tile { border: 2px solid var(--ink); border-radius: 20px; padding: 16px 18px 6px; background: #fff; }
+  .tile.hot { border-color: var(--spanish); background: #fff8f2; }
+  .tile .big { font-family: Fredoka, Nunito, system-ui, sans-serif; font-weight: 600; font-size: clamp(2rem, 2.9vw, 2.7rem); line-height: 1; margin: 0 0 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tile .big .sp { color: var(--sp-dark); }
+  .tile .big .vs { font-size: .45em; color: var(--ink-2); vertical-align: .35em; }
+  .tile h2 { font-size: 1.12rem; margin-bottom: 4px; }
+  .tile p:not(.big) { font-size: .92rem; line-height: 1.45; color: var(--ink-2); }
+  .rgrid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 900px) { .rgrid { grid-template-columns: 1fr; } }
+  .rcard { border: 2px solid var(--ink); border-radius: 20px; padding: 16px 18px 12px; background: #fff; }
+  .rcard h2 { font-size: 1.3rem; margin-bottom: 2px; }
+  .rcard > .fine { margin-bottom: 10px; line-height: 1.4; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .85rem; font-weight: 700; color: var(--ink-2); margin-bottom: 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+  .s1 { background: var(--spanish); }
+  .s2 { background: repeating-linear-gradient(135deg, var(--spanish) 0 3px, #fbd9bd 3px 6px); }
+  .nl { background: #8a93a6; }
+  .bars { display: grid; gap: 10px; }
+  .brow { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; align-items: center; }
+  .brow .lab { font-weight: 800; font-size: .95rem; line-height: 1.2; }
+  .brow .lab small { display: block; font-weight: 600; color: var(--ink-2); font-size: .78rem; }
+  .bstack { display: grid; gap: 3px; }
+  .bar { display: flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .bar i { display: block; height: 14px; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .drivers .bar i { height: 18px; }
+  .drivers .brow { grid-template-columns: 200px minmax(0, 1fr); }
+  .drivers .lab { font-size: .9rem; }
+  .note { font-size: .92rem; margin: 12px 0 2px; padding: 10px 14px; background: var(--soft); border-radius: 12px; }
+  .policy { margin-bottom: 14px; }
+  .ptable table { font-size: 1rem; max-width: 720px; }
+  .ptable td.good { color: var(--ink); font-weight: 800; }
+  .ptable td { color: var(--ink-2); }
+  .takeaway { border-radius: 20px; padding: 16px 22px 6px; background: var(--ink); color: #fff; }
+  .takeaway p { font-size: 1.15rem; }
+  .takeaway .kicker { color: #ffb37a; }
+  .takeaway .fine { color: #c9cfdb; font-size: .9rem; }
+  .takeaway a { color: #fff; }
+
   @media (max-width: 1000px) {
     .model { grid-template-columns: 1fr; }
     .stage { position: static; order: -1; }
@@ -165,6 +210,7 @@
 <nav class="tabs" aria-label="Views">
   <a href="#overview" id="t-overview">Overview</a>
   <a href="#simulator" id="t-simulator">Simulator</a>
+  <a href="#results" id="t-results">Results</a>
   <a href="#methods" id="t-methods">Methods</a>
 </nav>
 
@@ -273,6 +319,80 @@
       </div>
     </div>
     <div class="stage" id="modelStage"></div>
+  </div>
+</section>
+
+<section class="view results" id="v-results" aria-label="Results" hidden>
+  <div class="rwrap">
+    <header class="rhead">
+      <p class="kicker">what the model says</p>
+      <h1>The gap is in getting in, not in treatment</h1>
+      <p class="lead">Once Latino patients start treatment in California they finish about as often as everyone else. The difference is in the wait before the first appointment, and it depends on one bilingual clinician staying.</p>
+    </header>
+
+    <div class="tiles">
+      <div class="tile">
+        <p class="big"><span data-v="adjusted.completed.or|2"></span></p>
+        <h2>Same results inside treatment</h2>
+        <p>Adjusted odds ratio for completing treatment, Latino vs non-Latino (95% CI <span data-v="adjusted.completed.ci.0|2"></span> to <span data-v="adjusted.completed.ci.1|2"></span>). Dropout is close to 48% for both groups.</p>
+      </div>
+      <div class="tile">
+        <p class="big"><span class="sp" data-v="hisp_wait|pct1"></span> <span class="vs">vs</span> <span data-v="nonhisp_wait|pct1"></span></p>
+        <h2>Latino patients wait more to start</h2>
+        <p>Share of Hispanic and non-Hispanic episodes that started after one day or more.</p>
+      </div>
+      <div class="tile">
+        <p class="big">+<span id="rWaitPct"></span></p>
+        <h2>Waiting costs patients</h2>
+        <p>Rise in the odds of dropping out for each week waited (OR <span data-v="wait_effect.or_per_week|3"></span>, n = <span data-v="wait_effect.n|int"></span>).</p>
+      </div>
+      <div class="tile hot">
+        <p class="big"><span class="sp">15%</span> <span class="vs">vs</span> 7%</p>
+        <h2>El Centro needs a second bilingual clinician</h2>
+        <p>With one bilingual clinician, Spanish-preferring referrals give up twice as often as non-Latino ones. A second one brings it down to 9%.</p>
+      </div>
+    </div>
+
+    <div class="rgrid">
+      <section class="rcard" aria-labelledby="rStaffH">
+        <h2 id="rStaffH">Who gives up waiting, by community</h2>
+        <p class="fine">Share of referrals that leave the waitlist before admission. Three-clinician clinic, 200 runs each.</p>
+        <div class="legend">
+          <span><i class="sw s1"></i>Spanish-preferring, 1 bilingual clinician</span>
+          <span><i class="sw s2"></i>Spanish-preferring, 2 bilingual clinicians</span>
+          <span><i class="sw nl"></i>Non-Latino, 1 bilingual clinician</span>
+        </div>
+        <div id="rStaff" class="bars"></div>
+      </section>
+
+      <section class="rcard" aria-labelledby="rDriveH">
+        <h2 id="rDriveH">What drives giving up</h2>
+        <p class="fine">Partial rank correlation with the share of Spanish-preferring referrals who give up (300 samples). Staffing in orange.</p>
+        <div id="rDrivers" class="bars"></div>
+        <p class="note">Once a clinic has one bilingual clinician, the Latino and Spanish-preferring shares barely matter. Staff turnover does.</p>
+      </section>
+    </div>
+
+    <section class="rcard policy" aria-labelledby="rPolH">
+      <h2 id="rPolH">Holding bilingual slots for Spanish speakers has a cost</h2>
+      <p class="fine">San Benito County profile. Lending idle bilingual slots to English speakers vs keeping them free for Spanish-preferring referrals.</p>
+      <div class="ptable scroll">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Lend idle slots</th><th scope="col">Reserve slots</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Spanish-preferring wait</th><td>0.25 weeks</td><td class="good">0.08 weeks</td></tr>
+            <tr><th scope="row">Spanish-preferring completion</th><td>24.0%</td><td class="good">25.6%</td></tr>
+            <tr><th scope="row">Total completions per year</th><td class="good">50.3</td><td>47.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="takeaway">
+      <p class="kicker">so what</p>
+      <p>A clinic with a single bilingual post depends on that one person staying. Hiring bilingual staff faster, and a second bilingual post where Latino demand is high, matter more than the population mix.</p>
+      <p class="fine">Numbers from the TEDS-D 2024 fits and the simulation runs in this repo. Full figures and methods in <a href="#methods">Methods</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -1772,7 +1892,7 @@
         stepWeek();
       }
     }
-    if (S && view !== "methods") {
+    if (S && onBoard()) {
       animate(dt);
       drawBoard(deco);
       CHARTS.forEach(drawChart);
@@ -1811,7 +1931,7 @@
 
   // Function to show the view in the address (#overview, #simulator, #methods or a #sec- section of Methods).
   function route() {
-    const want = (location.hash || "#overview").slice(1), VIEWS = ["overview", "simulator", "methods"], before = view;
+    const want = (location.hash || "#overview").slice(1), VIEWS = ["overview", "simulator", "results", "methods"], before = view;
     view = want.startsWith("sec-") ? "methods" : VIEWS.includes(want) ? want : "overview";
 
     // Switching tabs pauses the clinic.
@@ -1834,6 +1954,8 @@
       row.append($("ch0"), $("ch1"), $("ch2"));
       $("modelStage").replaceChildren($("unit"), row);
     }
+    // Results and Methods do not show the board, so it waits hidden (it would show above the page on a direct link).
+    if (!onBoard()) $("hiddenCharts").append($("unit"), $("ch0"), $("ch1"), $("ch2"));
 
     // Methods loads MathJax the first time it opens.
     if (view === "methods") {
@@ -1869,6 +1991,35 @@
     return path.split(".").reduce((o, k) => (o == null ? o : o[k]), DATA.theory);
   }
 
+  // The board only runs in the two views that show it.
+  const onBoard = () => view === "overview" || view === "simulator";
+
+  // Function to draw the bars of the Results view. The staffing numbers come from outputs/results.json (staffing, the
+  // share of each group that gave up waiting, 200 runs per profile) and the drivers from the sensitivity PRCCs.
+  function fillResults() {
+    const T = DATA.theory;
+    $("rWaitPct").textContent = `${((T.wait_effect.or_per_week - 1) * 100).toFixed(1)}%`;
+    const STAFF = [
+      ["Sacramento", "27% Latino", 7.3, 7.8, 7.3],
+      ["California", "48% Latino", 7.9, 7.8, 7.9],
+      ["Los Angeles", "56% Latino", 7.9, 7.4, 8.1],
+      ["Salinas", "65% Latino", 8.5, 8.1, 8.0],
+      ["San Benito", "64% Latino", 10.0, 8.4, 7.5],
+      ["El Centro", "86% Latino", 15.1, 8.9, 7.1],
+    ];
+    const max = 16, w = v => `${(v / max * 100).toFixed(1)}%`;
+    const bar = (v, cls) => `<span class="bar"><i class="${cls}" style="width:${w(v)}"></i>${v.toFixed(0)}%</span>`;
+    $("rStaff").innerHTML = STAFF.map(([n, sub, a, b, c]) =>
+      `<div class="brow"><span class="lab">${n}<small>${sub}</small></span><span class="bstack">${bar(a, "s1")}${bar(b, "s2")}${bar(c, "nl")}</span></div>`).join("");
+    const NAMES = { bilingual_vacancy_factor: ["Extra time to refill a bilingual post", 1], vacancy_weeks_general: ["Time to refill a post", 1],
+      turnover_annual: ["Annual staff turnover", 1], offered_load: ["Demand vs capacity", 0], renege_prob: ["Weekly chance of giving up", 0],
+      caseload_per_clinician: ["Caseload per clinician", 0], latino_share: ["Latino share", 0], spanish_pref_share: ["Spanish-preferring share", 0] };
+    const rows = Object.entries(NAMES).map(([k, [n, st]]) => [n, T.prcc_gave_up[k], st]).filter(r => r[1] != null).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+    $("rDrivers").classList.add("drivers");
+    $("rDrivers").innerHTML = rows.map(([n, v, st]) =>
+      `<div class="brow"><span class="lab">${n}</span><span class="bar"><i class="${st ? "s1" : "nl"}" style="width:${(Math.abs(v) / .7 * 100).toFixed(1)}%"></i>${v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}</span></div>`).join("");
+  }
+
   // Function to fill every number and table of the Methods view from the data.
   function fillTheory() {
     const T = DATA.theory;
@@ -1880,7 +2031,7 @@
     // Each data-v span says which value to show and its format after the "|" (int, pct or a number of decimals).
     $$("[data-v]").forEach(el => {
       const [path, f] = el.dataset.v.split("|"), v = get(path);
-      el.textContent = v == null ? "n/a" : f === "int" ? Math.round(v).toLocaleString() : f === "pct" ? pc(v) : f !== undefined ? (+v).toFixed(+f) : String(v);
+      el.textContent = v == null ? "n/a" : f === "int" ? Math.round(v).toLocaleString() : f === "pct" ? pc(v) : f === "pct1" ? `${(v * 100).toFixed(1)}%` : f !== undefined ? (+v).toFixed(+f) : String(v);
     });
 
     // Table of the phases of the Hispanic chain (the weeks in a phase are 1 / (1 - stay)).
@@ -2122,7 +2273,7 @@
 
   // The space bar plays and pauses (only when no control has the focus).
   document.addEventListener("keydown", e => {
-    if (e.key === " " && e.target === document.body && view !== "methods") {
+    if (e.key === " " && e.target === document.body && onBoard()) {
       e.preventDefault();
       setPlaying(!playing);
     }
@@ -2147,10 +2298,11 @@
       });
       buildSettings();
       fillTheory();
+      fillResults();
       route();
       pickCommunity(Math.max(0, DATA.communities.findIndex(c => c.name === "California")));
       showStatus("");
-      if (!reduceMotion && view !== "methods") setPlaying(true);
+      if (!reduceMotion && onBoard()) setPlaying(true);
       requestAnimationFrame(loop);
     })
     .catch(() => showStatus("The clinic settings (params.json) did not load, so the board cannot run. Reloading the page might fix it."));
